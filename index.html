@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUEÑO GANADOR — Gran Sorteo | Boletos RD$100</title>
+<meta name="description" content="GRAN SORTEO SUEÑO GANADOR: con solo RD$100 el boleto participas por una YZ 85 2024, un PlayStation 5 y premios en efectivo. 10 premios, ganadores reales. Dios primero 🙏🏻 Suerte 🍀 para todos.">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:title" content="SUEÑO GANADOR — Gran Sorteo | Boletos RD$100">
+<meta property="og:description" content="Con solo RD$100 el boleto participas por una YZ 85 2024, un PlayStation 5 y premios en efectivo. 10 premios, ganadores reales.">
+<meta property="og:image" content="assets/yz85.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="lg-bg" aria-hidden="true"></div>
+
+<header>
+  <div class="header-in">
+    <div class="logo">
+      <span class="logo-holo logo-holo-header"><img class="logo-img" src="assets/logo.png" alt="Logo holográfico oficial de Sueño Ganador Sorteos"></span>
+      <div class="logo-txt">
+        <span class="l1">SUEÑO</span> <span class="l2">GANADOR</span>
+        <small>SUEÑO GANADOR SORTEOS · DIOS PRIMERO 🙏🏻</small>
+      </div>
+    </div>
+    <nav>
+      <a class="activo" href="index.html">Inicio</a>
+      <a href="terminos.html">Términos</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 class="titulo-pagina" id="hero-titulo">GRAN SORTEO<br>SUEÑO GANADOR 🏆</h1>
+    <p class="subtitulo" id="hero-subtitulo">🔥 ¡Por tan solo <span class="precio-gancho">100 PESITOS</span> puedes ganar uno de los <b>10 PREMIOS</b>! 🔥</p>
+    <p class="ayuda" id="hero-ayuda">Dios primero 🙏🏻 · Suerte 🍀 para todos ‼️</p>
+  </section>
+
+  <div class="confianza">
+    <div class="conf-item"><span class="conf-num" id="conf-precio">RD$100</span><span class="conf-lbl">BOLETOS DESDE</span></div>
+    <div class="conf-item"><span class="conf-num" id="conf-premios">10</span><span class="conf-lbl">PREMIOS</span></div>
+    <div class="conf-item"><span class="conf-num">✔️</span><span class="conf-lbl">GANADORES REALES</span></div>
+    <div class="conf-item"><span class="conf-num">100%</span><span class="conf-lbl">TRANSPARENTE</span></div>
+  </div>
+
+  <!-- ======== PESTAÑAS ======== -->
+  <div class="rifa-tabs-wrap">
+    <div class="rifa-tabs" role="tablist" aria-label="Rifas">
+      <button type="button" class="rifa-tab activo" data-vista="en-curso" role="tab" aria-selected="true" aria-controls="vista-en-curso">
+        EN CURSO <span class="rifa-tab-count" id="tab-count-curso">1</span>
+      </button>
+      <button type="button" class="rifa-tab" data-vista="finalizados" role="tab" aria-selected="false" aria-controls="vista-finalizados">
+        FINALIZADOS <span class="rifa-tab-count" id="tab-count-finalizados">2</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="vista-en-curso" class="vista-rifas" role="tabpanel" aria-label="Rifas en curso">
+  <!-- ======== RIFA ACTIVA ======== -->
+  <section class="card rifa-card" id="rifa">
+    <div class="galeria">
+      <img class="principal" id="foto-principal" src="assets/yz85.jpg" alt="Foto real del premio mayor del Gran Sorteo Sueño Ganador">
+      <span class="sello-rifa">🔥 RIFA ACTIVA</span>
+      <div class="miniaturas" id="miniaturas"></div>
+    </div>
+
+    <div class="card-body">
+      <div class="rifa-heading">
+        <span class="seccion-kicker" id="rifa-etiqueta">🔥 Rifa activa</span>
+        <h2 id="rifa-titulo">🏆 GRAN SORTEO SUEÑO GANADOR — 10 PREMIOS</h2>
+      </div>
+
+      <div class="rifa-layout">
+        <div class="rifa-info">
+          <ul class="datos">
+            <li><span class="di">📅</span><span><b>Sorteo:</b> <span id="dato-sorteo" class="fecha-badge">fecha por anunciar</span></span></li>
+            <li><span class="di">🎟️</span><span><b>Boletos físicos · Sorteo por tómbola</b> 🎱</span></li>
+            <li><span class="di">🎲</span><span><b>Ganadores:</b> <span id="dato-ganadores">10 ganadores, uno por premio, sacados por tómbola entre todos los boletos vendidos</span></span></li>
+            <li><span class="di">📞</span><span><b>WhatsApp (único número):</b> <a href="https://wa.me/18295021528" target="_blank" rel="noopener" data-wa data-wa-simple="1"><span data-tel>829-502-1528</span></a></span></li>
+            <li><span class="di">📸</span><span><b>Instagram:</b> <a href="https://www.instagram.com/suenoganadorrd" target="_blank" rel="noopener" data-ig>@suenoganadorrd</a></span></li>
+          </ul>
+
+          <div class="video-yz" id="bloque-video">
+            <h3 class="premios-tit" id="video-titulo">▶️ MIRA LA YZ 85 EN VIDEO</h3>
+            <video controls playsinline preload="metadata" poster="assets/yz85.jpg" src="assets/yz85.mp4" id="video-rifa">Tu navegador no puede reproducir el video.</video>
+          </div>
+
+          <h3 class="premios-tit" id="premios-titulo">🎁 LOS 10 PREMIOS</h3>
+          <ol class="premios" id="lista-premios"></ol>
+        </div>
+
+        <aside class="rifa-compra">
+          <div class="compra-top">
+            <div class="precio-linea">
+              <span class="precio-big"><span class="moneda">RD$</span> <span id="precio-numero">100</span></span>
+            </div>
+
+            <div class="promos" id="promos"></div>
+
+            <div class="barra-wrap">
+              <div class="barra-info"><span id="barra-texto">🎟️ Boletos vendidos</span><span class="pct" id="barra-pct"></span></div>
+              <div class="barra"><div id="barra-fill"></div></div>
+            </div>
+            <p class="quedan" id="barra-quedan">¡Asegura tus boletos antes de que se agoten!</p>
+            <div class="contador oculto" id="contador"></div>
+          </div>
+
+          <div class="pedido" id="pedido">
+            <h3 class="premios-tit">🛒 ARMA TU PEDIDO</h3>
+            <p class="pedido-explica" id="pedido-explica">Elige cuántos boletos quieres pagar y la oferta se aplica sola: <b>por cada 5 boletos te regalamos 3 y por cada 10 te regalamos 6</b>, siempre con el mayor beneficio para ti.</p>
+            <div class="pedido-rapido">
+              <button type="button" class="cant-btn" data-cant="1">1 boleto</button>
+              <button type="button" class="cant-btn sel" data-cant="5">5 boletos</button>
+              <button type="button" class="cant-btn" data-cant="10">10 boletos</button>
+            </div>
+            <label class="pedido-custom" for="cant-input">Otra cantidad:
+              <input type="number" id="cant-input" min="1" step="1" value="5" inputmode="numeric" aria-label="Cantidad de boletos a pagar">
+            </label>
+            <div class="pedido-resumen">
+              <p id="pedido-detalle">Pagas <b>5 boletos</b> y recibes <b>8 boletos</b> en total 🎁 <span class="gratis">¡3 GRATIS!</span></p>
+              <p class="pedido-total">Total a pagar: <span id="pedido-total">RD$500</span></p>
+            </div>
+            <a class="btn-comprar btn-pedir" id="btn-pedir" href="https://wa.me/18295021528" target="_blank" rel="noopener">💬 PEDIR POR WHATSAPP</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /vista-en-curso -->
+
+  <!-- Modal de boleta -->
+  <div class="boleto-modal" id="boleto-modal" hidden>
+    <div class="boleto-modal-fondo" data-cerrar-boleto></div>
+    <div class="boleto-modal-card" role="dialog" aria-modal="true" aria-labelledby="boleto-modal-nombre">
+      <button type="button" class="boleto-modal-x" data-cerrar-boleto aria-label="Cerrar">✕</button>
+      <span class="boleto-modal-kicker" id="boleto-modal-puesto">Ganador</span>
+      <h3 class="boleto-modal-nombre" id="boleto-modal-nombre">Ganador</h3>
+      <p class="boleto-modal-premio" id="boleto-modal-premio"></p>
+      <div class="boleto-modal-info">
+        <div><span>Boleto</span><b id="boleto-modal-numero">—</b></div>
+        <div><span>Rifa</span><b id="boleto-modal-rifa">—</b></div>
+        <div><span>Fecha</span><b id="boleto-modal-fecha">—</b></div>
+      </div>
+      <p class="boleto-modal-nota" id="boleto-modal-nota"></p>
+      <a class="boleto-modal-link" id="boleto-modal-enlace" href="#" target="_blank" rel="noopener" hidden>Ver boleta oficial ↗</a>
+      <p class="boleto-modal-pie">🔒 Resultado verificado por Sueño Ganador Sorteos.</p>
+    </div>
+  </div>
+
+  <!-- ======== RIFAS FINALIZADAS ======== -->
+  <section class="finalizadas vista-rifas" id="vista-finalizados" role="tabpanel" aria-label="Rifas finalizadas" hidden>
+    <div class="seccion-head">
+      <h2 class="titulo-seccion">RIFAS FINALIZADAS</h2>
+      <p class="ayuda">Entra a cada rifa para ver a sus ganadores, los premios entregados y las boletas.</p>
+    </div>
+    <div id="lista-finalizadas" class="fr-grid"></div>
+  </section>
+
+  <p class="transparencia">Los ganadores se sacan <b>por tómbola</b> 🎱 entre todos los boletos vendidos; cada boleto tiene la misma oportunidad. Proceso 100% transparente: las entregas se publican en nuestro Instagram <a href="https://www.instagram.com/suenoganadorrd" target="_blank" rel="noopener" data-ig><b>@suenoganadorrd</b></a>.</p>
+</main>
+
+<footer>
+  <span class="logo-holo logo-holo-footer"><img class="logo-footer" src="assets/logo.png" alt="Logo holográfico oficial de Sueño Ganador Sorteos"></span>
+  SUEÑO GANADOR SORTEOS © 2026 — Todos los derechos reservados.<br>
+  Dios primero 🙏🏻 · Suerte 🍀 para todos ‼️<br>
+  <a href="terminos.html">Términos y Condiciones</a> · <a href="https://www.instagram.com/suenoganadorrd" target="_blank" rel="noopener" data-ig>Instagram @suenoganadorrd</a> · <a href="https://wa.me/18295021528" target="_blank" rel="noopener" data-wa data-wa-simple="1">WhatsApp <span data-tel>829-502-1528</span></a> · <a href="admin.html">Panel</a>
+</footer>
+
+<a class="wa-float" href="https://wa.me/18295021528" target="_blank" rel="noopener" aria-label="Pide tus boletos por WhatsApp" data-wa>
+  <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.6c1.5.8 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.6 0-3.2-.4-4.5-1.2l-.3-.2-3.7 1 1-3.6-.2-.4a9.7 9.7 0 0 1-1.5-5.3C6.8 9.6 10.9 5.5 16 5.5s9.2 4.1 9.2 9.4-4.1 9.8-9.2 9.8zm5.1-7.3c-.3-.1-1.7-.8-1.9-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a7.9 7.9 0 0 1-4-3.5c-.3-.5.3-.5.7-1.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.8-1.4.1-.7.1-1.2 0-1.4 0-.1-.2-.2-.5-.3z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>

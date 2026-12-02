@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de administración — Sueño Ganador</title>
+<meta name="theme-color" content="#05070f">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+<div class="lg-bg" aria-hidden="true"></div>
+
+<header>
+  <div class="header-in">
+    <div class="logo">
+      <span class="logo-holo logo-holo-header"><img class="logo-img" src="assets/logo.png" alt="Logo de Sueño Ganador Sorteos"></span>
+      <div class="logo-txt">
+        <span class="l1">SUEÑO</span> <span class="l2">GANADOR</span>
+        <small>PANEL DE ADMINISTRACIÓN</small>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Sitio</a>
+      <a class="activo" href="admin.html">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div id="admin-cargando" class="admin-cargando"><span class="adm-spinner"></span> Cargando panel…</div>
+  <!-- Login -->
+  <section class="card admin-login" id="login-view" hidden>
+    <div class="admin-login-in">
+      <span class="admin-lock">🔒</span>
+      <h1>Panel de administración</h1>
+      <p class="admin-sub">Ingresa tu contraseña para editar rifas, imágenes, premios y ganadores.</p>
+      <form id="login-form" class="admin-login-form">
+        <label for="admin-pass">Contraseña</label>
+        <input type="password" id="admin-pass" autocomplete="current-password" placeholder="••••••••" required>
+        <button type="submit" class="btn-comprar" id="login-btn">ENTRAR AL PANEL</button>
+        <p class="admin-msg" id="login-msg" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Panel -->
+  <div id="panel-view" hidden>
+    <div class="admin-topbar">
+      <div>
+        <span class="seccion-kicker">Administración</span>
+        <h1>Editar sitio</h1>
+        <p class="admin-sub" id="modo-nota"></p>
+      </div>
+      <div class="admin-topbar-actions">
+        <a class="adm-btn" href="index.html" target="_blank" rel="noopener">👁 Ver sitio</a>
+        <button type="button" class="adm-btn" id="btn-descargar">⬇ Descargar JSON</button>
+        <button type="button" class="adm-btn" id="btn-logout" hidden>Salir</button>
+      </div>
+    </div>
+
+    <div class="admin-banner" id="admin-banner" hidden></div>
+
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab-btn activo" data-tab="general" role="tab" aria-selected="true">⚙️ General</button>
+      <button type="button" class="admin-tab-btn" data-tab="activa" role="tab" aria-selected="false">🔥 Rifa activa</button>
+      <button type="button" class="admin-tab-btn" data-tab="finalizadas" role="tab" aria-selected="false">🏆 Rifas finalizadas</button>
+    </div>
+
+    <div id="tab-general" class="admin-tab"></div>
+    <div id="tab-activa" class="admin-tab" hidden></div>
+    <div id="tab-finalizadas" class="admin-tab" hidden></div>
+
+    <div class="admin-savebar">
+      <span class="admin-status" id="save-status">Sin cambios</span>
+      <div class="admin-savebar-actions">
+        <button type="button" class="adm-btn" id="btn-descartar">Descartar</button>
+        <button type="button" class="adm-btn adm-btn-primario" id="btn-guardar">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="admin.js"></script>
+</body>
+</html>
