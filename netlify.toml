@@ -1,0 +1,45 @@
+# Configuración de Netlify — Sueño Ganador
+# El sitio es estático y la API vive en netlify/functions/api.js
+
+[build]
+  publish = "."
+  # @netlify/blobs v11 necesita Node >= 22.12
+  environment = { NODE_VERSION = "22" }
+
+[functions]
+  directory = "netlify/functions"
+  included_files = ["content.json"]
+
+# Todas las rutas /api/* pasan por la función serverless
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Permite entrar con /admin además de /admin.html
+[[redirects]]
+  from = "/admin"
+  to = "/admin.html"
+  status = 200
+
+# No exponer archivos internos del proyecto
+[[redirects]]
+  from = "/server.js"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404

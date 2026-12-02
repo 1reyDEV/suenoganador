@@ -104,45 +104,69 @@ El sitio funciona sin servidor. Para editar:
 
 En este modo el panel no pide contraseña (no hay backend que la valide): úsalo
 solo en tu computadora y no publiques un panel editable sin protección. Para
-tener login real y guardado directo, usa la Opción A.
+tener login real y guardado directo en Netlify, usa la sección
+**Netlify — Functions + Blobs** más abajo.
 
-### Netlify — subir y actualizar
+### Netlify — Functions + Blobs (recomendado)
 
-Netlify solo sirve archivos estáticos: **no ejecuta `server.js`**. El sitio
-funciona igual porque lee `content.json`.
+El sitio está preparado para publicarse en Netlify con **panel administrable de
+verdad**: no hay que descargar `content.json` ni hacer commit cada vez que
+cambias una rifa. La API vive en `netlify/functions/api.js` y guarda todo en
+**Netlify Blobs**.
 
-#### 1. Primera publicación (rápida)
+Cómo funciona:
 
-1. Entra a <https://app.netlify.com/drop>.
-2. Arrastra la carpeta **`app`** completa (no el archivo `index.html` suelto).
-3. Netlify te da una URL tipo `https://algo.netlify.app`.
+- `content.json` del repositorio es el contenido inicial de respaldo.
+- Al guardar desde el panel, el contenido se escribe en Blobs y se sirve al
+  instante en `GET /api/content` (sin redeploy).
+- Las imágenes subidas se guardan en Blobs y se sirven en `/api/media/...`.
+- `netlify.toml` redirige `/api/*` a la función y `/admin` a `/admin.html`.
 
-Para actualizar sin Git: abre el sitio en Netlify → **Deploys** → arrastra de
-nuevo la carpeta `app` o solo el archivo que cambió.
+#### 1. Conectar el repositorio
 
-#### 2. Publicación con actualización automática (recomendada)
-
-Sube el proyecto a GitHub y conecta el repositorio a Netlify:
-
-```bash
-cd ~/Escritorio/suenoganador/app
-git init
-git add .
-git commit -m "Sitio Sueño Ganador"
-git branch -M main
-git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
-git push -u origin main
-```
-
-En Netlify:
+Ya está en GitHub (`1reyDEV/suenoganador`). En Netlify:
 
 1. **Add new site → Import an existing project → GitHub**.
 2. Elige el repositorio.
-3. **Build command:** déjalo vacío.
-4. **Publish directory:** `.` (si el repositorio es la carpeta `app`).
-   Si subiste la carpeta padre `suenoganador`, usa `app`.
+3. **Build command:** vacío.
+4. **Publish directory:** `.`
+5. **Functions directory:** la toma de `netlify.toml` (`netlify/functions`).
+6. Pulsa **Deploy site**.
 
-Cada vez que cambies el código:
+Cada `git push` a `main` publica el código nuevo automáticamente.
+
+#### 2. Variables de entorno (obligatorio)
+
+En Netlify: **Site configuration → Environment variables → Add a variable**.
+
+| Variable | Valor |
+| --- | --- |
+| `ADMIN_PASSWORD` | La contraseña del panel. Cámbiala antes de publicar. |
+| `AUTH_SECRET` | Clave larga y aleatoria para firmar la sesión. |
+| `NODE_VERSION` | `22` (la necesita `@netlify/blobs` v11). |
+| `BLOBS_STORE` | Opcional. Nombre del almacén; por defecto `sueno-ganador`. |
+
+Puedes generar `AUTH_SECRET` con:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Después de agregar las variables, pulsa **Deploys → Trigger deploy → Clear
+cache and deploy site** para que la función las tome.
+
+#### 3. Usar el panel
+
+1. Abre `https://TU-SITIO.netlify.app/admin`.
+2. Inicia sesión con `ADMIN_PASSWORD`.
+3. Edita rifas, premios, ganadores, imágenes, precios y ofertas.
+4. Pulsa **Guardar cambios**. Se guarda en Blobs y el sitio público cambia al
+   instante, sin volver a desplegar.
+
+Los cambios **permanecen** aunque hagas un redeploy: no viven en el código sino
+en Netlify Blobs.
+
+#### 4. Actualizar el código
 
 ```bash
 cd ~/Escritorio/suenoganador/app
@@ -151,36 +175,13 @@ git commit -m "Cambios en el sitio"
 git push
 ```
 
-Netlify detecta el push y publica la nueva versión en segundos.
+Netlify detecta el push y publica la nueva versión en segundos. El contenido
+guardado en Blobs no se toca.
 
-#### 3. Actualizar rifas y ganadores en Netlify
+#### Respaldos
 
-Como Netlify no puede guardar en el servidor:
-
-1. Abre `https://TU-SITIO.netlify.app/admin.html?local=1`.
-2. Edita todo y pulsa **Guardar cambios**.
-3. Se descargará un `content.json` nuevo.
-4. Reemplaza `app/content.json` por ese archivo.
-5. Haz `git add .`, `git commit` y `git push` (o arrastra la carpeta otra vez).
-
-Las imágenes que subas en ese modo quedan incrustadas dentro de `content.json`,
-así que no necesitas subir `assets/uploads/` por separado.
-
-#### Netlify CLI (opcional)
-
-```bash
-npm install -g netlify-cli
-netlify login
-cd ~/Escritorio/suenoganador/app
-netlify deploy --prod --dir .
-```
-
-Para volver a actualizar, repite `netlify deploy --prod --dir .`.
-
-> Si quieres que el panel guarde directamente en Netlify (sin descargar y subir
-> `content.json`), habría que convertir el backend a **Netlify Functions +
-> Netlify Blobs** o alojar `server.js` en Render/Railway. La versión actual es
-> estática y por eso el panel funciona en modo archivo.
+Cada guardado conserva hasta 10 versiones anteriores en `backups/` dentro de
+Blobs. Ante un error, revisa **Netlify → Blobs → sueno-ganador**.
 
 ## Archivos
 
@@ -191,10 +192,12 @@ Para volver a actualizar, repite `netlify deploy --prod --dir .`.
 | `styles.css` | Diseño del sitio (tema liquid glass, responsive). |
 | `script.js` | Carga `api/content` o `content.json` y renderiza todo. |
 | `admin.html` / `admin.css` / `admin.js` | Panel de administración. |
-| `server.js` | Servidor estático + API + login + subida de imágenes. |
-| `content.json` | Todo el contenido editable del sitio. |
-| `assets/` | Logo, fotos y video. `assets/uploads/` recibe las imágenes del panel. |
-| `package.json` | Script `npm start`. |
+| `server.js` | Servidor estático + API + login + subida de imágenes (desarrollo local). |
+| `netlify.toml` | Configuración de Netlify: publish, funciones y redirecciones `/api`. |
+| `netlify/functions/api.js` | API serverless: login, sesión, contenido y medios en Blobs. |
+| `content.json` | Todo el contenido editable del sitio; respaldo inicial de Blobs. |
+| `assets/` | Logo, fotos y video. `assets/uploads/` recibe las imágenes del panel local. |
+| `package.json` | Script `npm start` y dependencia `@netlify/blobs`. |
 
 ## Notas
 

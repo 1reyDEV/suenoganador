@@ -54,7 +54,7 @@ function mover(arr, i, dir) {
 
 /* ---------- API ---------- */
 async function cargarContenido() {
-  const rutas = modo === "servidor" ? ["api/content"] : ["content.json", "api/content"];
+  const rutas = ["api/content", "content.json"];
   for (const ruta of rutas) {
     try {
       const r = await fetch(ruta, { cache: "no-store" });

@@ -1,0 +1,4 @@
+node_modules/
+.netlify/
+content.json.bak
+.DS_Store
